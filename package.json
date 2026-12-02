@@ -1,0 +1,15 @@
+{
+  "name": "simulation-matrix",
+  "description": "A reading protocol with one manager, four processors and six fresh core readers.",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3",
+    "prettier-plugin-sh": "^0"
+  }
+}
