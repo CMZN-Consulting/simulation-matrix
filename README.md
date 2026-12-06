@@ -18,6 +18,8 @@ git clone https://github.com/CMZN-Consulting/simulation-matrix matrices/simulati
 cp -R matrices/simulation-matrix/workplace config/offices/simulation
 ```
 
+If you redistribute the copied office separately from the method checkout, include `matrices/simulation-matrix/LICENSE.md` in the distribution’s licenses directory beside the office configuration.
+
 Add `{ "source": "offices/simulation", "floor": "foundation" }` to the `offices` array in `config/workplace.json`. The two Matrix offices can share that floor and the same Claude adapter. Declare `kind : claude` once in `config/programs/KINDS.typify`. Run the following in the Foundation site and add the printed line once to `config/programs/HARNESSES.typify`, alongside its existing bindings.
 
 ```sh
@@ -135,3 +137,7 @@ Use `bash scripts/core-queue.sh` with the following commands. `ROW` is `jobs/row
 A queue job starts with `job: ID` and contains exactly one whole `subject: PATH` line. The file supplies its stance, question, budget and expected return. Bundle multiple authorized inputs into a single subject file when needed. The wrapper supplies the job, subject and draft paths, core identity and attempt number to the call. The [core skill](.claude/skills/core/SKILL.md) defines the draft layout.
 
 Persist the intention to publish before `put` and keep its disposition afterwards. The queue retains attempts, receipts and accepted or released results. A live or uncertain former call can block recovery. Verify its end before an operator releases the claim. An already committed result stays terminal. Keep raw queues, prompts, model output and per-run receipts in private storage.
+
+## License
+
+Copyright © 2026 CMZN LTD. Simulation Matrix is distributed under the MIT license. [License](LICENSE.md)

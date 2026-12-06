@@ -3,6 +3,7 @@
   "description": "A reading protocol with one manager, four processors and six fresh core readers.",
   "version": "0.0.1",
   "type": "module",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "format": "formatter write",
