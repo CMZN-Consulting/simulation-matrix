@@ -12,11 +12,11 @@ permissions:
 
 jobs:
   office:
-    uses: CMZN-Consulting/tmux-workplace/.github/workflows/matrix-office.yml@b59207ac7a9be6cbd5d6e8527971c37ff1c4af00
+    uses: CMZN-Consulting/tmux-workplace/.github/workflows/matrix-office.yml@37c0eb1842bf2c40ad6397591ed253ce3c64a0c5
     with:
       method: simulation-matrix
-      frame_commit: b59207ac7a9be6cbd5d6e8527971c37ff1c4af00
-      foundation_commit: 5ec5e146add54b423a2feec4335208fc1b4eb676
+      frame_commit: 37c0eb1842bf2c40ad6397591ed253ce3c64a0c5
+      foundation_commit: c78c8d33069a106a5fd869adc56c97c4a3c12126
       seats: 11
 
   protocol:
