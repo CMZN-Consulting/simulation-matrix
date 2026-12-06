@@ -1,2 +1,2 @@
 harness : claude
-arguments : ["-n", "S Core (R2)", "--model", "sonnet", "--effort", "medium", "--tools", "Read,Write", "/core You are S Core (R2). Wait for a processor to dispatch a mail job."]
+arguments : ["-n", "S Core (R2)", "--model", "sonnet", "--effort", "medium", "--tools", "Read,Write", "--", "/core You are S Core (R2). Wait for a processor to dispatch a mail job."]
