@@ -5,11 +5,10 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format": "formatter write",
+    "format:check": "formatter check"
   },
   "devDependencies": {
-    "prettier": "^3",
-    "prettier-plugin-sh": "^0"
+    "@cmzn-consulting/formatter": "github:CMZN-Consulting/formatter#v0.2.1"
   }
 }

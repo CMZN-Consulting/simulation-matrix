@@ -6,6 +6,22 @@ For example, imagine a proposed ferry timetable. Give the same timetable to thre
 
 The [evaluation protocol](protocol/eval.md) defines what counts as an independent reading, a hand-in and a completed evaluation. The repository supplies the protocol, role instructions, dispatch and audit tools, and a separate file-queue implementation. A live deployment supplies the model sessions, their launch settings and the mail carrier.
 
+## Use as a Tmux Workplace office
+
+The [office export](workplace/STRUCTURE.typify) installs one office named Simulation-Matrix. Coordination holds S Manager, Simulation holds four processors and Cores holds six readers. Manager and processors request Opus. The core rows request Sonnet at xhigh, high and medium effort respectively. The office launches the mail-oriented core role. The file queue remains available separately.
+
+From a Foundation site that uses a frame with [office imports](https://github.com/CMZN-Consulting/tmux-workplace/blob/main/docs/offices.md), clone this method into its runtime location and copy its office programs into the site configuration:
+
+```sh
+mkdir -p matrices config/offices
+git clone https://github.com/CMZN-Consulting/simulation-matrix matrices/simulation-matrix
+cp -R matrices/simulation-matrix/workplace config/offices/simulation
+```
+
+Add `{ "source": "offices/simulation", "floor": "foundation" }` to the `offices` array in `config/workplace.json` (create the array if needed). Declare `kind : claude` once in `config/programs/KINDS.typify`, shared with any other Claude office. Run `./workplace plan` and inspect the roster and launch commands before building. The seat programs start in `matrices/simulation-matrix` so Claude Code can load each named project skill. The default launch uses Claude Code’s configured login. For API billing on an enforced seat, the site can add the Access and Runtime layers, declare the seat’s view, and set `auth : claude-api` in its `RUNTIME.typify`. Supply the value of `ANTHROPIC_API_KEY` through the site’s private runtime configuration. Review your site's access and mail configuration before starting a live evaluation. Each pull request checks the exported seat programs with the shared formatter in an assembled Foundation site and verifies their project skill paths. Use `bun install --frozen-lockfile` and `bun run format:check` for the method checkout.
+
+For the mail route, provide the processor and core mailboxes, record directories and reach described under **Mail integration** below. Creating the panes establishes their layout. An unattended evaluation also needs confirmed notice delivery to its readers.
+
 ## Run the offline checks
 
 From the repository root on Linux with Bash, Python 3 and `/proc`, run:

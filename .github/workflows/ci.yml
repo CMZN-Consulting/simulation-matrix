@@ -1,0 +1,32 @@
+name: Matrix checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  office:
+    uses: CMZN-Consulting/tmux-workplace/.github/workflows/matrix-office.yml@68b630fc7f659603e89788762f26ef92466144bd
+    with:
+      method: simulation-matrix
+      frame_commit: 68b630fc7f659603e89788762f26ef92466144bd
+      seats: 11
+
+  protocol:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exercise mail and file protocols with stand-ins
+        run: |
+          bash tests/dispatch.sh
+          bash tests/chain-check.sh
+          bash tests/core-queue.sh

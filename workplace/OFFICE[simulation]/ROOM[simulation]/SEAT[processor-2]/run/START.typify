@@ -1,0 +1,1 @@
+command : ["claude", "-n", "S Processor 2", "--model", "opus", "--effort", "xhigh", "/processor You are S Processor 2."]

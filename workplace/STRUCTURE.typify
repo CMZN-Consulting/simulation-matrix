@@ -1,0 +1,15 @@
+office : simulation = Simulation-Matrix
+room : simulation / coordination = Coordination : tiled
+room : simulation / simulation = Simulation : even-vertical
+room : simulation / cores = Cores : tiled
+seat : S Manager = simulation / coordination / manager
+seat : S Processor 0 = simulation / simulation / processor-0
+seat : S Processor 1 = simulation / simulation / processor-1
+seat : S Processor 2 = simulation / simulation / processor-2
+seat : S Processor 3 = simulation / simulation / processor-3
+seat : S Core (L0) = simulation / cores / L0
+seat : S Core (R0) = simulation / cores / R0
+seat : S Core (L1) = simulation / cores / L1
+seat : S Core (R1) = simulation / cores / R1
+seat : S Core (L2) = simulation / cores / L2
+seat : S Core (R2) = simulation / cores / R2
