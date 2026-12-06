@@ -10,7 +10,7 @@ The [evaluation protocol](protocol/eval.md) defines what counts as an independen
 
 The [office export](workplace/STRUCTURE.typify) installs one office named Simulation-Matrix. Coordination holds S Manager, Simulation holds four processors and Cores holds six readers. Manager and processors request Opus. The core rows request Sonnet at xhigh, high and medium effort respectively. The office launches the mail-oriented core role. The file queue remains available separately.
 
-Use a Foundation site whose Start declaration supports the Claude adapter and seat arguments. From the site root, install the method in the directory the seats will use and copy its office programs into the site configuration.
+Use a Foundation site with the version 3 Start declaration. It selects a version 1 seat adapter and passes the Matrix role’s arguments to Claude Code. From the site root, install the method in the directory the seats will use and copy its office programs into the site configuration. The Foundation guide installs both Matrix offices on one floor. [Worked example](https://github.com/CMZN-Consulting/tmux-workplace-foundation/blob/bd2666e838bc783a49efcd5046f3ff905789860f/examples/matrix-offices.md)
 
 ```sh
 mkdir -p matrices config/offices
