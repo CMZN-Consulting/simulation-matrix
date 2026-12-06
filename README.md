@@ -70,6 +70,17 @@ The sending processor uses `MATRIX_MAILBOX` for its own mailbox. Set `MATRIX_COR
 
 The carrier must connect requests in `out/` with delivery in `in/`, acknowledgements in `answers/`, and sent copies in `sent/`. The request uses `to:`, `subject:`, an optional `re:` and a line containing `---` before the body. Core returns use the exact one-write format embedded in their dispatch. Validate the integration with a synthetic job and its matching return before using private material. Confirm that delivery actually starts a recipient turn when unattended operation is needed.
 
+For the frame’s regular enforced mailbox, declare the visible mail path (for example `mail : /mailbox`) in a mail-enabled site with seat views. The frame mounts each seat's own `in`, `out`, `sent` and `answers` at that same path. In this example both variables are `/mailbox`. Each core has only Read and Write; configure the Claude mailbox publishing hook described in the frame's [seat instructions](https://github.com/CMZN-Consulting/tmux-workplace/blob/main/share/seat-page.md). It publishes the completed hidden `out/.send-ID.md` draft written by the core. Without that hook the return stays a draft. The processor protocol needs all four ordinary directories; an endpoint with only `client-*` directories requires a site adapter.
+
+The manager's `assign` records the processor IDs and deadline in the private record. The manager then sends each assignment. For example, with the frame’s `workplace-mail` helper on PATH and `MATRIX_MAILBOX` set in the manager seat:
+
+```sh
+bash scripts/dispatch.sh assign E-0001 0 15
+workplace-mail --box "$MATRIX_MAILBOX" --to 'S Processor 0' --subject 'E-0001 assignment' < "$MATRIX_DESK/in/E-0001.md"
+```
+
+Supply the reading program and subject path in the assignment. The processor freezes its independent reading before issuing its first core job. Keep manager-to-processor and processor-to-core mail reachable in both directions. Check the first delivered core request, its matching published return and the eventual processor hand-in before starting unattended work. A delivery receipt records transport; proof that a model read the letter needs a separate observation.
+
 The normal addresses are `S Manager`, `S Processor 0` through `S Processor 3`, and `S Core (L0)`, `S Core (R0)` through row 2. Seat identity and access grants come from the deployment. Supply each processor with write access to its own cell, sufficient read access for permitted peer reads, and a common view of the processor 0 cell directory used for file locking. Role instructions govern when a reader may open peer work.
 
 ### Dispatch commands
