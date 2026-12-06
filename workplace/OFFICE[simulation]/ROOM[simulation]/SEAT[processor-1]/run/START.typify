@@ -1,1 +1,2 @@
-command : ["claude", "-n", "S Processor 1", "--model", "opus", "--effort", "xhigh", "/processor You are S Processor 1."]
+harness : claude
+arguments : ["-n", "S Processor 1", "--model", "opus", "--effort", "xhigh", "/processor You are S Processor 1."]

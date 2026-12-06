@@ -1,1 +1,2 @@
-command : ["claude", "-n", "S Manager", "--model", "opus", "--effort", "xhigh", "/manager You are S Manager."]
+harness : claude
+arguments : ["-n", "S Manager", "--model", "opus", "--effort", "xhigh", "/manager You are S Manager."]

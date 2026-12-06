@@ -10,7 +10,7 @@ The [evaluation protocol](protocol/eval.md) defines what counts as an independen
 
 The [office export](workplace/STRUCTURE.typify) installs one office named Simulation-Matrix. Coordination holds S Manager, Simulation holds four processors and Cores holds six readers. Manager and processors request Opus. The core rows request Sonnet at xhigh, high and medium effort respectively. The office launches the mail-oriented core role. The file queue remains available separately.
 
-From a Foundation site that uses a frame with [office imports](https://github.com/CMZN-Consulting/tmux-workplace/blob/main/docs/offices.md), clone this method into its runtime location and copy its office programs into the site configuration:
+Use a Foundation site whose Start declaration supports the Claude adapter and seat arguments. From the site root, install the method in the directory the seats will use and copy its office programs into the site configuration.
 
 ```sh
 mkdir -p matrices config/offices
@@ -18,9 +18,21 @@ git clone https://github.com/CMZN-Consulting/simulation-matrix matrices/simulati
 cp -R matrices/simulation-matrix/workplace config/offices/simulation
 ```
 
-Add `{ "source": "offices/simulation", "floor": "foundation" }` to the `offices` array in `config/workplace.json` (create the array if needed). Declare `kind : claude` once in `config/programs/KINDS.typify`, shared with any other Claude office. Run `./workplace plan` and inspect the roster and launch commands before building. The seat programs start in `matrices/simulation-matrix` so Claude Code can load each named project skill. The default launch uses Claude Code’s configured login. For API billing on an enforced seat, the site can add the Access and Runtime layers, declare the seat’s view, and set `auth : claude-api` in its `RUNTIME.typify`. Supply the value of `ANTHROPIC_API_KEY` through the site’s private runtime configuration. Review your site's access and mail configuration before starting a live evaluation. Each pull request checks the exported seat programs with the shared formatter in an assembled Foundation site and verifies their project skill paths. Use `bun install --frozen-lockfile` and `bun run format:check` for the method checkout.
+Add `{ "source": "offices/simulation", "floor": "foundation" }` to the `offices` array in `config/workplace.json`. The two Matrix offices can share that floor and the same Claude adapter. Declare `kind : claude` once in `config/programs/KINDS.typify`. Run the following in the Foundation site and add the printed line once to `config/programs/HARNESSES.typify`, alongside its existing bindings.
 
-For the mail route, provide the processor and core mailboxes, record directories and reach described under **Mail integration** below. Creating the panes establishes their layout. An unattended evaluation also needs confirmed notice delivery to its readers.
+```sh
+./workplace help > /dev/null
+adapter=$(realpath -e -- frame/adapters/claude/bin/workplace-adapt-claude) &&
+  jq -nr --arg adapter "$adapter" '"claude : " + ([$adapter, "--workplace-seat-v1"] | tojson)'
+```
+
+The site supplies the adapter executable and a `claude` executable on the seat’s `PATH`. Each exported seat supplies its native Claude arguments, including its session name, model, effort and project skill. Run `./workplace plan` and inspect the roster before building. The seats start in `matrices/simulation-matrix` so Claude can load the method’s skills. The adapter reports process readiness and uses Claude's interactive approvals. Mail pointers are manual. An operator can prompt a seated reader to check its inbox.
+
+For API billing on an enforced seat, configure a seat view and declare `auth : claude-api` in its `RUNTIME.typify`. Provide `ANTHROPIC_API_KEY` through the site’s private runtime configuration. The shared formatter checks the office programs after assembly in Foundation. Use `bun install --frozen-lockfile` and `bun run format:check` for the method checkout. [Workplace office imports](https://github.com/CMZN-Consulting/tmux-workplace/blob/main/docs/offices.md)
+
+For a site on the earlier direct-command interface, use the matching revisions of the [office export](https://github.com/CMZN-Consulting/simulation-matrix/tree/2c7e2015f47fb875079cf0482f6d1d08538027cb/workplace) and [Foundation starter](https://github.com/CMZN-Consulting/tmux-workplace-foundation/tree/6c78b09ccc220ef37802a91de51b53f194c31c80).
+
+For the mail route, provide the processor and core mailboxes, record directories and reach described under **Mail integration** below. The operator starts and points the readers for this office. The core file queue can also run independently with the configured workers described below.
 
 ## Run the offline checks
 
