@@ -101,17 +101,17 @@ The normal addresses are `S Manager`, `S Processor 0` through `S Processor 3`, a
 
 Run `bash scripts/dispatch.sh` with the arguments in the table. Here `P` is a processor ID such as `P0`, `E` an eval ID such as `E-0001`, and `CORE` one of `L0 R0 L1 R1 L2 R2`.
 
-| Arguments                                    | Operation                                                                                                                                 |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `assign E USED MINUTES`                      | Manager records the used processors and the assignment deadline. For two readers use `0,1`. The manager separately sends the assignments. |
-| `state P E`, `read P E`                      | Inspect core availability. The latter also shows the processor its unseen room-chat lines.                                                |
-| `freeze P E READING`                         | Record the digest of the processor's frozen reading.                                                                                      |
-| `say P E cores TEXT`, `say P E subject TEXT` | Coordinate core use, or discuss the subject after freezing.                                                                               |
-| `dispatch P E CORE JOB [MINUTES]`            | Send one complete job to one core. Default 10 minutes, range 1–30.                                                                        |
-| `return P E MAIL_ID`                         | Record the received return against its dispatch and sender.                                                                               |
-| `withdraw P E DISPATCH_ID`                   | End an open dispatch and send its withdrawal notice.                                                                                      |
-| `hand-in P E RESULT [NOTE]`                  | Send the manager the digest and location of the processor's result; optional `NOTE` is a path to a UTF-8 text file prepended to the mail. |
-| `record E`                                   | Read the dispatch and room-chat record for synthesis.                                                                                     |
+| Arguments                                    | Operation                                                                                                                                                                 |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `assign E USED MINUTES`                      | Manager records the used processors and the assignment deadline. For two readers use `0,1`. The manager separately sends the assignments.                                 |
+| `state P E`, `read P E`                      | Inspect core availability. The latter also shows the processor its unseen room-chat lines.                                                                                |
+| `freeze P E READING`                         | Record the digest of the processor's frozen reading.                                                                                                                      |
+| `say P E cores TEXT`, `say P E subject TEXT` | Coordinate core use, or discuss the subject after freezing.                                                                                                               |
+| `dispatch P E CORE JOB [MINUTES]`            | Send one complete job to one core. Default 10 minutes, range 1–30.                                                                                                        |
+| `return P E MAIL_ID`                         | Record the received return against its dispatch and sender.                                                                                                               |
+| `withdraw P E DISPATCH_ID`                   | End an open dispatch and send its withdrawal notice.                                                                                                                      |
+| `hand-in P E RESULT [NOTE]`                  | Send the manager the digest and location of the processor's result; optional `NOTE` is a path to a UTF-8 text file placed at the start of the mail's body (if non-blank). |
+| `record E`                                   | Read the dispatch and room-chat record for synthesis.                                                                                                                     |
 
 A dispatch occupies one core and contains at most 32,768 bytes including its envelope and instructions. The core is asked to reply once within 8,192 bytes. The processor records and flags an oversized return. A hand-in is at most 12,288 bytes. A processor can hold two dispatches concurrently. Once it reaches two, it waits until both end before issuing another. The CLI uses exit status 0 for completion, 1 for refusal and 2 for a fault. A timeout waiting for the carrier can leave a request awaiting settlement. Reconcile its ID with `read` before further action.
 
