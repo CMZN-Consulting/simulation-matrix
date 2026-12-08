@@ -20,7 +20,7 @@ cp -R matrices/simulation-matrix/workplace config/offices/simulation
 
 If you redistribute the copied office separately from the method checkout, include `matrices/simulation-matrix/LICENSE.md` in the distribution’s licenses directory beside the office configuration.
 
-Add `{ "source": "offices/simulation", "floor": "foundation" }` to the `offices` array in `config/workplace.json`. The two Matrix offices can share that floor and the same Claude adapter. Declare `kind : claude` once in `config/programs/KINDS.typify`. Run the following in the Foundation site and add the printed line once to `config/programs/HARNESSES.typify`, alongside its existing bindings.
+Add `{ "source": "offices/simulation", "floor": "foundation" }` to `config/workplace.json` under an `offices` array (creating the key if absent). The two Matrix offices can share that floor and the same Claude adapter. Create or update `config/programs/KINDS.typify` so it declares `kind : claude` once. Run the following in the Foundation site (Python 3 is required on the host for office imports and adapter checks) and place the printed line once in `config/programs/HARNESSES.typify` (creating the file if absent, or alongside any existing bindings).
 
 ```sh
 ./workplace help > /dev/null
@@ -110,7 +110,7 @@ Run `bash scripts/dispatch.sh` with the arguments in the table. Here `P` is a pr
 | `dispatch P E CORE JOB [MINUTES]`            | Send one complete job to one core. Default 10 minutes, range 1–30.                                                                        |
 | `return P E MAIL_ID`                         | Record the received return against its dispatch and sender.                                                                               |
 | `withdraw P E DISPATCH_ID`                   | End an open dispatch and send its withdrawal notice.                                                                                      |
-| `hand-in P E RESULT [NOTE]`                  | Send the manager the digest and location of the processor's result.                                                                       |
+| `hand-in P E RESULT [NOTE]`                  | Send the manager the digest and location of the processor's result; optional `NOTE` is a path to a UTF-8 text file prepended to the mail. |
 | `record E`                                   | Read the dispatch and room-chat record for synthesis.                                                                                     |
 
 A dispatch occupies one core and contains at most 32,768 bytes including its envelope and instructions. The core is asked to reply once within 8,192 bytes. The processor records and flags an oversized return. A hand-in is at most 12,288 bytes. A processor can hold two dispatches concurrently. Once it reaches two, it waits until both end before issuing another. The CLI uses exit status 0 for completion, 1 for refusal and 2 for a fault. A timeout waiting for the carrier can leave a request awaiting settlement. Reconcile its ID with `read` before further action.
