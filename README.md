@@ -4,7 +4,7 @@ Simulation Matrix gives several model sessions the same question and records how
 
 For example, imagine a proposed ferry timetable. Give the same timetable to three processors. One reads it as a passenger catching the last boat, one checks tide and turnaround constraints, and one looks for an itinerary that the proposal makes impossible. A core can independently check a disputed connection using the two timetable rows supplied in its job. A missing tide table remains an open question in the final answer.
 
-The [evaluation protocol](protocol/eval.md) defines what counts as an independent reading, a hand-in and a completed evaluation. The repository supplies the protocol, role instructions, dispatch and audit tools, and a separate file-queue implementation. A live deployment supplies the model sessions, their launch settings and the mail carrier.
+The [evaluation protocol](protocol/eval.md) defines what counts as an independent reading, a hand-in and a completed evaluation. The repository supplies the protocol, role instructions, dispatch and audit tools, a separate file-queue implementation, and offline tests using synthetic messages and stand-in processes; it does not include worked example evaluations or recorded model transcripts. A live deployment supplies the model sessions, their launch settings and the mail carrier.
 
 ## Use as a Tmux Workplace office
 
